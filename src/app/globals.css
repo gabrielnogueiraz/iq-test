@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tema por classe (.dark), não por media query: o usuário escolhe. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--fonte-serif);
+  --font-sans: var(--fonte-sans);
+  --font-mono: var(--fonte-mono);
+
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-linha: var(--linha);
+  --color-caneta: var(--caneta);
+  --color-caneta-suave: var(--caneta-suave);
+  --color-erro: var(--erro);
+  --color-acerto: var(--acerto);
+  --color-destaque: var(--destaque);
+
+  --radius-cartao: 9px;
+}
+
+/* ---------------------------------------------------------------------------
+   Modo claro — "caderno de prova": papel levemente amarelado, tinta de
+   esferográfica azul-escura, correções em caneta vermelha e verde.
+--------------------------------------------------------------------------- */
+:root {
+  --fundo: #ede6d3;
+  --superficie: #f4eede;
+  --superficie-2: #e5dcc4;
+  --tinta: #1c2b4a;
+  --tinta-suave: #4a5875;
+  --linha: #c9bfa0;
+  --caneta: #2a4d8f;
+  --caneta-suave: #dfe4ef;
+  --erro: #b23a2e;
+  --acerto: #3f7d4f;
+  --destaque: #8a6d1f;
+  --grao-opacidade: 0.5;
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Modo escuro — "lousa": verde-escuro de quadro, giz claro, giz colorido.
+--------------------------------------------------------------------------- */
+.dark {
+  --fundo: #1b2b22;
+  --superficie: #22352a;
+  --superficie-2: #1a2a20;
+  --tinta: #edeae0;
+  --tinta-suave: #a9b6a8;
+  --linha: #3d5748;
+  --caneta: #7fa8d9;
+  --caneta-suave: #263d4f;
+  --erro: #e08a7d;
+  --acerto: #8fc97c;
+  --destaque: #e2c98a;
+  --grao-opacidade: 0.06;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--linha);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--fundo);
+    color: var(--tinta);
+    font-family: var(--fonte-sans), ui-sans-serif, system-ui, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Grão de papel / poeira de giz: ruído gerado por filtro SVG, sem imagem. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grao-opacidade);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23g)' opacity='0.42'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  .dark body::before {
+    mix-blend-mode: screen;
+  }
+
+  h1,
+  h2,
+  h3,
+  .fonte-titulo {
+    font-family: var(--fonte-serif), ui-serif, Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  kbd,
+  .fonte-mono {
+    font-family: var(--fonte-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--caneta);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--caneta);
+    color: var(--fundo);
+  }
+}
+
+@layer components {
+  /* Cartão com borda sólida de tinta — sem sombra suave de SaaS. */
+  .cartao {
+    background-color: var(--superficie);
+    border: 1.75px solid var(--tinta);
+    border-radius: var(--radius-cartao);
+    position: relative;
+  }
+
+  .cartao-suave {
+    background-color: var(--superficie);
+    border: 1.5px solid var(--linha);
+    border-radius: var(--radius-cartao);
+  }
+
+  /* Canto dobrado (dog-ear) para cartões de sessão concluída. */
+  .canto-dobrado {
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  }
+
+  .canto-dobrado::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 26px;
+    height: 26px;
+    background: var(--superficie-2);
+    border-left: 1.75px solid var(--tinta);
+    border-bottom: 1.75px solid var(--tinta);
+    border-bottom-left-radius: 3px;
+  }
+
+  /* Pauta de caderno atrás de blocos de enunciado. */
+  .pautado {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      var(--linha) 31px,
+      var(--linha) 32px
+    );
+    background-position: 0 6px;
+  }
+
+  .margem-caderno {
+    border-left: 2px solid color-mix(in srgb, var(--erro) 45%, transparent);
+  }
+
+  .traco-caneta {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+}
+
+/* Animação de traço de caneta: o desenho "risca" a tela. */
+@keyframes risca {
+  from {
+    stroke-dashoffset: var(--tamanho-traco, 400);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes carimbo {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--giro, -8deg)) scale(2.1);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(var(--giro, -8deg)) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--giro, -8deg)) scale(1);
+  }
+}
+
+.anima-risca {
+  stroke-dasharray: var(--tamanho-traco, 400);
+  stroke-dashoffset: var(--tamanho-traco, 400);
+  animation: risca var(--duracao, 0.45s) cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  animation-delay: var(--atraso, 0s);
+}
+
+.anima-carimbo {
+  opacity: 0;
+  animation: carimbo 0.5s cubic-bezier(0.2, 1.1, 0.4, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .anima-risca {
+    stroke-dashoffset: 0;
+  }
+
+  .anima-carimbo {
+    opacity: 1;
+    transform: rotate(var(--giro, -8deg)) scale(1);
+  }
+}
+
+/* Barra de rolagem discreta, coerente com o tema. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--superficie-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--linha);
+  border-radius: 6px;
+  border: 2px solid var(--superficie-2);
+}
