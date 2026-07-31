@@ -199,6 +199,33 @@ Decisões que valem registro:
 
 ---
 
+## Exportar o resultado
+
+A tela de resultado tem três saídas, todas com o conteúdo completo da sessão —
+enunciado, todas as alternativas, o que foi marcado, o gabarito comentado e o
+tempo de cada questão:
+
+| Botão | O que faz |
+| --- | --- |
+| **Exportar PDF** | Abre `/resultado/[id]/imprimir`, uma tela de impressão dedicada, e dispara o diálogo do navegador. Escolha "Salvar como PDF". |
+| **Copiar para IA** | Copia o relatório em Markdown para a área de transferência, pronto para colar num chat. |
+| **Baixar .md** | Mesmo conteúdo como arquivo, servido por `/resultado/[id]/markdown?download=1`. |
+
+O PDF sai pelo motor de impressão do navegador em vez de uma lib de PDF: o
+texto continua selecionável e as figuras continuam vetoriais, que é
+exatamente o que faz o arquivo ser legível depois. `@media print` em
+`globals.css` força o tema claro, remove o grão de papel e a navegação, e
+impede que uma questão seja partida entre duas páginas.
+
+**Questões visuais viram texto.** Matriz, dominó, carta, dado, relógio e Venn
+não sobrevivem a uma leitura automática se forem só desenho, então
+`src/lib/relatorio.ts` gera uma descrição textual de cada figura —
+`"linha 3, coluna 2: 1 seta preta, girada 225°, ponto no canto superior
+direito"` — que aparece tanto no PDF quanto no Markdown. É o que permite pedir
+a uma IA para analisar também os erros de raciocínio visual.
+
+---
+
 ## Identidade visual
 
 Modo claro é um caderno de prova (papel `#EDE6D3`, tinta azul-escura `#1C2B4A`,

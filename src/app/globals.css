@@ -234,6 +234,103 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Impressão / exportação em PDF
+   O relatório sai sempre no tema claro: lousa em papel gastaria toner e
+   derrubaria o contraste do texto.
+--------------------------------------------------------------------------- */
+@media print {
+  :root,
+  .dark {
+    --fundo: #ffffff;
+    --superficie: #ffffff;
+    --superficie-2: #f2efe5;
+    --tinta: #14213d;
+    --tinta-suave: #4a5875;
+    --linha: #b9b09a;
+    --caneta: #23458a;
+    --caneta-suave: #eef1f7;
+    --erro: #9e2f24;
+    --acerto: #2f6a3e;
+    --destaque: #7a5f18;
+    color-scheme: light;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  /* O grão de papel viraria chuvisco na impressora. */
+  body::before {
+    display: none !important;
+  }
+
+  /* Navegação, botões e qualquer coisa interativa saem do papel. */
+  .sem-impressao,
+  header.sticky,
+  nav[aria-label="Navegação principal"] {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .relatorio-impressao {
+    font-size: 10.5pt;
+  }
+
+  /* Uma questão não pode ser partida entre duas páginas. */
+  .quebra-evitar {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  /* Cores chapadas em vez de contorno grosso: economiza tinta e fica legível. */
+  .cartao,
+  .cartao-suave {
+    border-width: 1px !important;
+    background: #ffffff !important;
+  }
+
+  .canto-dobrado {
+    clip-path: none !important;
+  }
+
+  .canto-dobrado::after {
+    display: none !important;
+  }
+
+  svg {
+    /* Garante que os SVGs saiam com os traços visíveis mesmo sem cores de fundo. */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
 /* Barra de rolagem discreta, coerente com o tema. */
 ::-webkit-scrollbar {
   width: 10px;

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { RotateCw, Target, Timer } from "lucide-react";
 import { Carimbo } from "@/components/marcas";
+import { AcoesExportar } from "@/components/resultado/acoes-exportar";
 import { Revisao, type ItemRevisao } from "@/components/sessao/revisao";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -164,6 +165,17 @@ export default async function PaginaResultado({
             );
           })}
         </ul>
+      </Card>
+
+      <Card className="p-5">
+        <h2 className="fonte-titulo text-lg font-semibold">Exportar este resultado</h2>
+        <p className="mb-4 mt-1 text-sm text-tinta-suave">
+          O relatório leva tudo o que está nesta tela: enunciado, alternativas, o que
+          você marcou, o gabarito comentado e o tempo de cada questão. As figuras
+          (matriz, dominó, relógio, Venn) vão descritas em texto — é o que permite a uma
+          IA analisar também as questões visuais.
+        </p>
+        <AcoesExportar tentativaId={id} />
       </Card>
 
       <div className="flex flex-wrap gap-2">

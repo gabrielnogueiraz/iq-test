@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { descreverCelula } from "@/lib/relatorio";
 import type { CelulaSpec, Forma, Naipe, VisualSpec } from "@/lib/questoes/tipos";
 
 /**
@@ -108,27 +109,6 @@ export function Celula({ celula, className }: { celula: CelulaSpec; className?: 
       ) : null}
     </svg>
   );
-}
-
-function descreverCelula(c: CelulaSpec): string {
-  const formas: Record<Forma, string> = {
-    circulo: "círculo",
-    quadrado: "quadrado",
-    triangulo: "triângulo",
-    losango: "losango",
-    seta: "seta",
-    estrela: "estrela",
-  };
-  const cantos = ["superior esquerdo", "superior direito", "inferior direito", "inferior esquerdo"];
-  return [
-    `${c.quantidade} ${formas[c.forma]}${c.quantidade > 1 ? "s" : ""}`,
-    `preenchimento ${c.preenchimento}`,
-    `girado ${c.rotacao}°`,
-    `tamanho ${c.tamanho === "p" ? "pequeno" : c.tamanho === "m" ? "médio" : "grande"}`,
-    c.pontoCanto !== undefined ? `ponto no canto ${cantos[c.pontoCanto % 4]}` : "",
-  ]
-    .filter(Boolean)
-    .join(", ");
 }
 
 function Interrogacao({ className }: { className?: string }) {

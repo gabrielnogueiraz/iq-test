@@ -40,7 +40,7 @@ export function NavegacaoApp({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b-[1.75px] border-tinta bg-fundo/95 backdrop-blur">
+      <header className="sem-impressao sticky top-0 z-30 border-b-[1.75px] border-tinta bg-fundo/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Marca />
 
@@ -98,7 +98,7 @@ export function NavegacaoApp({
 
       {/* Barra inferior no celular — o app é usado em pé, no ônibus. */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t-[1.75px] border-tinta bg-fundo/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
+        className="sem-impressao fixed inset-x-0 bottom-0 z-30 border-t-[1.75px] border-tinta bg-fundo/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden"
         aria-label="Navegação principal"
       >
         <ul className="mx-auto flex max-w-lg">
