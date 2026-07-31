@@ -11,8 +11,8 @@ export interface Tema {
   icone: string;
   /**
    * Peso na distribuição do simulado completo de 40 questões, proporcional à
-   * frequência relatada na prova real (Parte 1 da apostila: sequências e
-   * lógica pesam mais; problemas clássicos, menos).
+   * frequência típica em testes de raciocínio lógico de processo seletivo:
+   * sequências e lógica pesam mais; problemas clássicos, menos.
    */
   questoesNoSimulado: number;
 }
@@ -123,7 +123,8 @@ export const NIVEIS: { id: Dificuldade; nome: string; descricao: string }[] = [
   {
     id: "medio",
     nome: "Médio",
-    descricao: "Duas etapas de raciocínio, faixas numéricas maiores. É o nível da prova real.",
+    descricao:
+      "Duas etapas de raciocínio, faixas numéricas maiores. É o nível que costuma cair na prova.",
   },
   {
     id: "dificil",

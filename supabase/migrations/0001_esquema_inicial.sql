@@ -1,5 +1,5 @@
 -- =============================================================================
--- Levty Treino — esquema inicial
+-- Rascunho — esquema inicial
 -- Rode este arquivo inteiro no SQL Editor do Supabase (uma vez).
 -- =============================================================================
 

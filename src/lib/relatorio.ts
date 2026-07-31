@@ -326,5 +326,5 @@ export function nomeArquivoRelatorio(d: {
     .slice(0, 16)
     .replace("T", "_")
     .replace(":", "h");
-  return `levty-${rotulo}-${data}`;
+  return `rascunho-${rotulo}-${data}`;
 }

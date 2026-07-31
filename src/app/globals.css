@@ -235,6 +235,84 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Rabiscos da landing
+   O traço só começa a se desenhar quando o IntersectionObserver marca
+   data-visivel="sim". Sem o atributo o path fica com o traço "guardado"
+   (dashoffset cheio), então nada pisca antes da hora.
+--------------------------------------------------------------------------- */
+.rabisco path {
+  stroke-dasharray: var(--tamanho-traco, 400);
+  stroke-dashoffset: var(--tamanho-traco, 400);
+}
+
+.rabisco[data-visivel="sim"] path {
+  animation: risca var(--duracao, 0.7s) cubic-bezier(0.25, 0.7, 0.35, 1) forwards;
+  animation-delay: var(--atraso, 0s);
+}
+
+/* Escrita à mão do título: cada palavra é "puxada" da esquerda para a direita,
+   como quem escreve. O estado final é o padrão — se a animação não rodar, o
+   texto já está legível. */
+@keyframes escrever {
+  from {
+    clip-path: inset(-18% 100% -18% 0);
+  }
+  to {
+    clip-path: inset(-18% -2% -18% 0);
+  }
+}
+
+.escrita-mao > span {
+  display: inline-block;
+  animation: escrever 0.42s cubic-bezier(0.3, 0.8, 0.4, 1) both;
+  animation-delay: calc(var(--indice, 0) * 0.16s + 0.15s);
+}
+
+/* Borda de papel rasgado, em CSS puro: os pontos têm alturas irregulares de
+   propósito, porque um zigue-zague regular parece serrilha, não papel. */
+.papel-rasgado-baixo {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 11px),
+    96% calc(100% - 3px),
+    92% calc(100% - 12px),
+    88% calc(100% - 6px),
+    84% calc(100% - 1px),
+    79% calc(100% - 9px),
+    74% calc(100% - 4px),
+    69% calc(100% - 13px),
+    64% calc(100% - 5px),
+    59% calc(100% - 2px),
+    54% calc(100% - 10px),
+    48% calc(100% - 6px),
+    43% calc(100% - 1px),
+    38% calc(100% - 8px),
+    33% calc(100% - 12px),
+    28% calc(100% - 4px),
+    23% calc(100% - 9px),
+    18% calc(100% - 2px),
+    13% calc(100% - 11px),
+    8% calc(100% - 5px),
+    4% calc(100% - 10px),
+    0 calc(100% - 3px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabisco path,
+  .rabisco[data-visivel="sim"] path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .escrita-mao > span {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Impressão / exportação em PDF
    O relatório sai sempre no tema claro: lousa em papel gastaria toner e
    derrubaria o contraste do texto.

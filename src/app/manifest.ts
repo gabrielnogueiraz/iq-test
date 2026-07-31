@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Levty Treino — Raciocínio Lógico",
-    short_name: "Levty Treino",
+    name: "Rascunho — Treino de Raciocínio Lógico",
+    short_name: "Rascunho",
     description:
-      "Simulados de 40 questões, prática por tema e análise de desempenho para o teste de raciocínio lógico da Levty.",
+      "Simulados de 40 questões, prática por tema e análise de desempenho para testes de raciocínio lógico de processo seletivo.",
     id: "/perfil",
     start_url: "/perfil",
     scope: "/",

@@ -57,14 +57,14 @@ export function ExecutorSessao({
   subtitulo: string;
 }) {
   const router = useRouter();
-  const chaveArmazenamento = `levty-sessao-${tentativaId}`;
+  const chaveArmazenamento = `rascunho-sessao-${tentativaId}`;
 
   const [atual, setAtual] = React.useState(0);
   // O componente é montado só no cliente (ver executor-cliente.tsx), então dá
   // para restaurar o rascunho já no estado inicial — sem efeito de hidratação.
   const [estado, setEstado] = React.useState<EstadoSalvo>(() => {
     try {
-      const bruto = localStorage.getItem(`levty-sessao-${tentativaId}`);
+      const bruto = localStorage.getItem(`rascunho-sessao-${tentativaId}`);
       if (bruto) return { ...vazio, ...(JSON.parse(bruto) as EstadoSalvo) };
     } catch {
       // Armazenamento indisponível: a sessão segue só em memória.

@@ -1,10 +1,10 @@
-# Levty Treino — raciocínio lógico
+# Rascunho — treino de raciocínio lógico
 
-App pessoal de preparação para o teste de raciocínio lógico da Levty. Simulados
-cronometrados de 40 questões, prática por tema de 10 questões, dashboard de
-desempenho com dados reais e ranking global. As questões são **geradas
-proceduralmente** a partir das fórmulas da apostila — não existe banco fixo, e a
-mesma questão praticamente nunca se repete.
+App de preparação para testes de raciocínio lógico de processo seletivo.
+Simulados cronometrados de 40 questões, prática por tema de 10 questões,
+dashboard de desempenho com dados reais e ranking global. As questões são
+**geradas proceduralmente** a partir das fórmulas de cada tema — não existe
+banco fixo, e a mesma questão praticamente nunca se repete.
 
 Stack: Next.js (App Router) · Tailwind CSS v4 · shadcn/ui + Radix · lucide-react ·
 Supabase (Auth + Postgres) · PWA instalável.
@@ -133,7 +133,7 @@ padrão do Node), o servidor responde 431 antes de chegar na rota.
 ## Como as questões são geradas
 
 Cada tema tem um gerador procedural em `src/lib/questoes/geradores/`, que
-parametriza a fórmula ou o padrão descrito na apostila:
+parametriza a fórmula ou o padrão clássico daquele tema:
 
 | Tema | Capítulo | O que o gerador faz |
 | --- | --- | --- |
@@ -152,8 +152,8 @@ A dificuldade não é cosmética: muda faixas numéricas, quantidade de regras
 combinadas (matriz fácil usa 1 regra, difícil usa 3), o tipo de pergunta (próximo
 termo × n-ésimo termo × posição) e o tempo esperado de resolução.
 
-Distribuição do simulado de 40 questões, proporcional à frequência relatada na
-prova real: sequências 8, argumentos 6, relógios 5, matrizes 5, proposições 4,
+Distribuição do simulado de 40 questões, proporcional à frequência típica desse
+estilo de prova: sequências 8, argumentos 6, relógios 5, matrizes 5, proposições 4,
 combinatória 3, probabilidade 3, conjuntos 2, dominós 2, clássicos 2.
 
 ---

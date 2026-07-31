@@ -27,7 +27,7 @@ const DIAS = [
 
 const NOMES = ["Ana", "Bruno", "Carla", "Diego", "Elisa", "Felipe", "Gabriel", "Helena"];
 const PROFISSOES = ["médica", "advogado", "engenheira", "professor", "arquiteta"];
-const CIDADES = ["Juiz de Fora", "Belo Horizonte", "Uberlândia", "Viçosa", "Lavras"];
+const CIDADES = ["Recife", "Curitiba", "Salvador", "Manaus", "Florianópolis"];
 
 function questaoIdade(ctx: GeradorCtx): Questao {
   const { rng, nivel } = ctx;

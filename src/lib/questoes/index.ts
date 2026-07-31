@@ -61,8 +61,8 @@ function gerarSemRepetir(
 
 /**
  * Simulado completo: 40 questões, distribuídas entre os 10 temas na proporção
- * declarada em `TEMAS` (sequências e argumentos com mais peso, conforme a
- * frequência relatada na prova real da Levty).
+ * declarada em `TEMAS` (sequências e argumentos com mais peso, que é a
+ * frequência típica desse estilo de prova).
  */
 export function gerarSimulado(nivel: Dificuldade, seed: string): Questao[] {
   const rng = criarRng(`simulado:${seed}:${nivel}`);

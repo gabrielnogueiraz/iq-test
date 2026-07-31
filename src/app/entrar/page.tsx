@@ -22,7 +22,7 @@ export default function PaginaEntrar() {
       <Card className="p-6">
         <h1 className="fonte-titulo text-2xl font-bold">Entrar</h1>
         <p className="mt-1 mb-6 text-sm text-tinta-suave">
-          Continue de onde parou no treino para o teste da Levty.
+          Continue de onde parou no treino de raciocínio lógico.
         </p>
         <Suspense fallback={<div className="h-72" />}>
           <FormularioAuth modo="entrar" />

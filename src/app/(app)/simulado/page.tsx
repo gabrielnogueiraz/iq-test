@@ -18,7 +18,7 @@ export default function PaginaSimulado() {
         <h1 className="fonte-titulo text-3xl font-bold">Simulado completo</h1>
         <p className="mt-2 max-w-2xl text-sm text-tinta-suave">
           {CONFIG_SIMULADO.questoes} questões em {CONFIG_SIMULADO.minutos} minutos, com a
-          mesma distribuição de temas da prova real. Navegação livre entre questões,
+          distribuição de temas típica desse estilo de prova. Navegação livre entre questões,
           cronômetro persistente e envio automático quando o tempo zerar.
         </p>
       </header>
@@ -58,7 +58,7 @@ export default function PaginaSimulado() {
       <Card suave className="p-5">
         <h2 className="fonte-titulo text-lg font-semibold">Distribuição das questões</h2>
         <p className="mt-1 text-sm text-tinta-suave">
-          Proporcional à frequência relatada na prova real: sequências e argumentos
+          Proporcional à frequência típica desse estilo de prova: sequências e argumentos
           lógicos pesam mais que problemas clássicos.
         </p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">

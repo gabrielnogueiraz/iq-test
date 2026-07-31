@@ -105,7 +105,7 @@ export default async function PaginaImprimirResultado({
           <div className="flex items-center gap-2">
             <Logotipo className="size-7" />
             <span className="fonte-mono text-[11px] uppercase tracking-[0.18em] text-tinta-suave">
-              Levty Treino · relatório de sessão
+              Rascunho · relatório de sessão
             </span>
           </div>
           <h1 className="fonte-titulo mt-2 text-2xl font-bold">{titulo}</h1>
@@ -267,7 +267,7 @@ export default async function PaginaImprimirResultado({
       </section>
 
       <footer className="mt-8 border-t border-linha pt-3 text-[11px] text-tinta-suave">
-        Levty Treino — relatório gerado a partir das respostas registradas na sessão.
+        Rascunho — relatório gerado a partir das respostas registradas na sessão.
         Questões geradas proceduralmente; a pontuação é acertos ÷ total.
       </footer>
     </div>

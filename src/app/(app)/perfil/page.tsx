@@ -231,8 +231,8 @@ export default async function PaginaPerfil() {
       <Card className="p-5">
         <h2 className="fonte-titulo text-lg font-semibold">Tempo médio por questão</h2>
         <p className="mb-3 text-sm text-tinta-suave">
-          Segundos gastos em média, por tema. Na prova real a meta é 60–90 segundos por
-          questão no primeiro passe.
+          Segundos gastos em média, por tema. Numa prova cronometrada a meta é 60–90
+          segundos por questão no primeiro passe.
         </p>
         {dadosTempo.length ? (
           <BarrasTempo dados={dadosTempo} />

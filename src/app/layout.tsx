@@ -26,16 +26,16 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Levty Treino — Raciocínio Lógico",
-    template: "%s · Levty Treino",
+    default: "Rascunho — Treino de Raciocínio Lógico",
+    template: "%s · Rascunho",
   },
   description:
-    "Treino de raciocínio lógico para o teste da Levty: simulados de 40 questões, prática por tema e análise de desempenho.",
-  applicationName: "Levty Treino",
+    "Treino para testes de raciocínio lógico de processo seletivo: simulados de 40 questões, prática por tema e análise de desempenho.",
+  applicationName: "Rascunho",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Levty Treino",
+    title: "Rascunho",
     statusBarStyle: "default",
   },
   icons: {
@@ -55,7 +55,7 @@ export const viewport: Viewport = {
 };
 
 // Evita piscar o tema errado antes da hidratação.
-const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem("levty-tema");var s=window.matchMedia("(prefers-color-scheme: dark)").matches;var d=t==="escuro"||(!t&&s);document.documentElement.classList.toggle("dark",d);document.documentElement.dataset.tema=d?"escuro":"claro";}catch(e){}})();`;
+const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem("rascunho-tema");var s=window.matchMedia("(prefers-color-scheme: dark)").matches;var d=t==="escuro"||(!t&&s);document.documentElement.classList.toggle("dark",d);document.documentElement.dataset.tema=d?"escuro":"claro";}catch(e){}})();`;
 
 export default function RootLayout({
   children,

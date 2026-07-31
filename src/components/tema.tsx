@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 
 type Tema = "claro" | "escuro";
 
-const CHAVE = "levty-tema";
-const EVENTO = "levty-tema-alterado";
+const CHAVE = "rascunho-tema";
+const EVENTO = "rascunho-tema-alterado";
 
 /**
  * O tema vive no DOM (classe `dark` + `data-tema`), aplicado antes da

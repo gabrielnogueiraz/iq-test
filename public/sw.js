@@ -1,4 +1,4 @@
-/* Service worker do Levty Treino.
+/* Service worker do Rascunho.
  *
  * Estratégia:
  *  - assets versionados do Next (/_next/static): cache-first, são imutáveis;
@@ -10,7 +10,7 @@
  * sempre frescos, e cachear respostas autenticadas seria um risco.
  */
 
-const VERSAO = "levty-v1";
+const VERSAO = "rascunho-v1";
 const CACHE_ESTATICO = `${VERSAO}-estatico`;
 const CACHE_PAGINAS = `${VERSAO}-paginas`;
 

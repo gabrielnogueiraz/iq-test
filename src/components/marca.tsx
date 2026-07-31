@@ -36,7 +36,7 @@ export function Marca({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Logotipo />
       <span className="flex flex-col leading-none">
-        <span className="fonte-titulo text-lg font-bold tracking-tight">Levty Treino</span>
+        <span className="fonte-titulo text-lg font-bold tracking-tight">Rascunho</span>
         <span className="fonte-mono text-[10px] uppercase tracking-[0.18em] text-tinta-suave">
           raciocínio lógico
         </span>
