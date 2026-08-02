@@ -65,14 +65,28 @@ export function num(n: number): string {
   return n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 }
 
+/**
+ * Tempo médio esperado por questão, no ritmo da prova real: 90 minutos para 20
+ * questões, ou seja 270s por questão em média.
+ *
+ * Os valores mantêm a proporção fácil : médio : difícil que já existia
+ * (55 : 85 : 125 no ritmo antigo de 90min/40q), dobrada para o ritmo atual.
+ */
 const TEMPO_BASE: Record<Dificuldade, number> = {
-  facil: 55,
-  medio: 85,
-  dificil: 125,
+  facil: 110,
+  medio: 170,
+  dificil: 250,
 };
 
+/**
+ * Os ajustes por subtema espalhados pelos geradores foram escritos na escala
+ * antiga, então são escalados pelo mesmo fator do ritmo — assim o peso relativo
+ * de cada subtema dentro do seu nível continua igual.
+ */
+const ESCALA_AJUSTE = 2;
+
 export function tempoEsperado(nivel: Dificuldade, ajuste = 0): number {
-  return TEMPO_BASE[nivel] + ajuste;
+  return TEMPO_BASE[nivel] + ajuste * ESCALA_AJUSTE;
 }
 
 /**

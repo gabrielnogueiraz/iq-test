@@ -18,6 +18,10 @@ import { formatarSegundos } from "@/lib/utils";
 export const metadata: Metadata = { title: "Resultado" };
 export const dynamic = "force-dynamic";
 
+/**
+ * A linha de corte da prova real é 70% (14 de 20 acertos). Acima de 85% a
+ * aprovação vem com folga; entre 70% e 85% ela passa, mas por pouco.
+ */
 function veredito(pct: number): { texto: string; tom: "acerto" | "erro" | "destaque"; frase: string } {
   if (pct >= 85) {
     return {
@@ -29,10 +33,10 @@ function veredito(pct: number): { texto: string; tom: "acerto" | "erro" | "desta
   }
   if (pct >= 70) {
     return {
-      texto: "QUASE LÁ",
+      texto: "APROVADO",
       tom: "destaque",
       frase:
-        "Você está na faixa em que 2 questões decidem. Revise os erros abaixo antes do próximo simulado.",
+        "Acima da linha de corte de 70%, mas com pouca margem: 2 questões decidem. Revise os erros abaixo antes do próximo simulado.",
     };
   }
   return {

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s · Rascunho",
   },
   description:
-    "Treino para testes de raciocínio lógico de processo seletivo: simulados de 40 questões, prática por tema e análise de desempenho.",
+    "Treino para testes de raciocínio lógico de processo seletivo: simulados de 20 questões, prática por tema e análise de desempenho.",
   applicationName: "Rascunho",
   manifest: "/manifest.webmanifest",
   appleWebApp: {

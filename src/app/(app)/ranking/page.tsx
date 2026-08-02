@@ -30,7 +30,7 @@ export default async function PaginaRanking() {
         <h1 className="fonte-titulo text-3xl font-bold">Ranking global</h1>
         <p className="mt-2 max-w-2xl text-sm text-tinta-suave">
           Melhor pontuação de cada pessoa em simulado completo. Práticas por tema não
-          entram — só a prova de 40 questões conta.
+          entram — só a prova de 20 questões conta.
         </p>
       </header>
 

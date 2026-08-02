@@ -69,7 +69,7 @@ export default function PaginaSimulado() {
               </span>
               <span
                 className="h-2.5 shrink-0 rounded-full border-[1.5px] border-tinta bg-caneta"
-                style={{ width: `${tema.questoesNoSimulado * 12}px` }}
+                style={{ width: `${tema.questoesNoSimulado * 24}px` }}
                 aria-hidden
               />
               <span className="min-w-0 truncate text-sm">{tema.nome}</span>

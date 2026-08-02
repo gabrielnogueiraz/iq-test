@@ -60,7 +60,7 @@ function gerarSemRepetir(
 }
 
 /**
- * Simulado completo: 40 questões, distribuídas entre os 10 temas na proporção
+ * Simulado completo: 20 questões, distribuídas entre os 10 temas na proporção
  * declarada em `TEMAS` (sequências e argumentos com mais peso, que é a
  * frequência típica desse estilo de prova).
  */

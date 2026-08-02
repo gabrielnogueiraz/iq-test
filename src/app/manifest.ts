@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Rascunho — Treino de Raciocínio Lógico",
     short_name: "Rascunho",
     description:
-      "Simulados de 40 questões, prática por tema e análise de desempenho para testes de raciocínio lógico de processo seletivo.",
+      "Simulados de 20 questões, prática por tema e análise de desempenho para testes de raciocínio lógico de processo seletivo.",
     id: "/perfil",
     start_url: "/perfil",
     scope: "/",

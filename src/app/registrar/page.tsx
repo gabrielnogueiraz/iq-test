@@ -22,7 +22,7 @@ export default function PaginaRegistrar() {
       <Card className="p-6">
         <h1 className="fonte-titulo text-2xl font-bold">Criar conta</h1>
         <p className="mt-1 mb-6 text-sm text-tinta-suave">
-          Simulados de 40 questões, prática por tema e acompanhamento de desempenho.
+          Simulados de 20 questões, prática por tema e acompanhamento de desempenho.
         </p>
         <Suspense fallback={<div className="h-80" />}>
           <FormularioAuth modo="registrar" />

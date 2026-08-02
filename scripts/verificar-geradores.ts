@@ -6,7 +6,7 @@
  * ou com alternativa duplicada. Rode com: npm run verificar
  */
 import { GERADORES, gerarPratica, gerarQuestao, gerarSimulado } from "../src/lib/questoes";
-import { TEMAS } from "../src/lib/questoes/temas";
+import { CONFIG_SIMULADO, TEMAS } from "../src/lib/questoes/temas";
 import type { Dificuldade, Questao, TemaId } from "../src/lib/questoes/tipos";
 
 const NIVEIS: Dificuldade[] = ["facil", "medio", "dificil"];
@@ -166,7 +166,7 @@ for (const tema of Object.keys(GERADORES) as TemaId[]) {
 for (let i = 0; i < 40; i++) {
   for (const nivel of NIVEIS) {
     const sim = gerarSimulado(nivel, `sim:${i}`);
-    if (sim.length !== 40) {
+    if (sim.length !== CONFIG_SIMULADO.questoes) {
       console.error(`[X] simulado ${nivel} #${i} gerou ${sim.length} questoes`);
       erros++;
     }

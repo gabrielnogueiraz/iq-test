@@ -61,7 +61,7 @@ const COMO_FUNCIONA = [
   {
     passo: "01",
     titulo: "Faz um simulado",
-    texto: "40 questões, 90 minutos, sem consulta. É o retrato do seu ponto de partida.",
+    texto: "20 questões, 90 minutos, sem consulta. É o retrato do seu ponto de partida.",
   },
   {
     passo: "02",
@@ -217,7 +217,7 @@ export default async function PaginaInicial() {
           </h2>
           <p className="mt-3 max-w-2xl text-sm text-tinta-suave">
             Cada um com seu gerador próprio, mais de 90 subtemas no total. O simulado
-            distribui as 40 questões entre eles na proporção que costuma cair na prova —
+            distribui as 20 questões entre eles na proporção que costuma cair na prova —
             sequências e lógica pesam mais.
           </p>
 
@@ -243,7 +243,7 @@ export default async function PaginaInicial() {
               Comece pelo simulado
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-tinta-suave">
-              Você não sabe onde está fraco até cronometrar. Faz um de 40 questões, vê o
+              Você não sabe onde está fraco até cronometrar. Faz um de 20 questões, vê o
               gabarito comentado e o painel te diz por onde começar.
             </p>
 

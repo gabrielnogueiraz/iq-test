@@ -10,7 +10,7 @@ export interface Tema {
   /** Ícone lucide-react correspondente. */
   icone: string;
   /**
-   * Peso na distribuição do simulado completo de 40 questões, proporcional à
+   * Peso na distribuição do simulado completo de 20 questões, proporcional à
    * frequência típica em testes de raciocínio lógico de processo seletivo:
    * sequências e lógica pesam mais; problemas clássicos, menos.
    */
@@ -25,7 +25,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 1",
     descricao: "PA, PG, Fibonacci, triangulares, quadrados, intercaladas e séries de letras.",
     icone: "TrendingUp",
-    questoesNoSimulado: 8,
+    questoesNoSimulado: 4,
   },
   {
     id: "argumentos",
@@ -34,7 +34,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 4",
     descricao: "Modus Ponens/Tollens, falácias, contrapositiva, categóricas e quem mente.",
     icone: "GitBranch",
-    questoesNoSimulado: 6,
+    questoesNoSimulado: 3,
   },
   {
     id: "relogios",
@@ -43,7 +43,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 2",
     descricao: "Ângulo entre ponteiros, sobreposição, oposição, espelho e relógios desregulados.",
     icone: "Clock",
-    questoesNoSimulado: 5,
+    questoesNoSimulado: 3,
   },
   {
     id: "matrizes",
@@ -52,7 +52,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 3",
     descricao: "Estilo Raven: rotação, contagem, alternância, translação e regras combinadas.",
     icone: "Grid3x3",
-    questoesNoSimulado: 5,
+    questoesNoSimulado: 3,
   },
   {
     id: "proposicoes",
@@ -61,7 +61,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 5",
     descricao: "Tabela de negações, equivalências do condicional e classificação de fórmulas.",
     icone: "ToggleLeft",
-    questoesNoSimulado: 4,
+    questoesNoSimulado: 2,
   },
   {
     id: "combinatoria",
@@ -70,7 +70,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 7",
     descricao: "Permutação, arranjo, combinação, repetição, circular e o PFC.",
     icone: "Shuffle",
-    questoesNoSimulado: 3,
+    questoesNoSimulado: 1,
   },
   {
     id: "probabilidade",
@@ -79,7 +79,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 8",
     descricao: "Regras do E e do OU, sem reposição, média/mediana/moda e casa dos pombos.",
     icone: "Dices",
-    questoesNoSimulado: 3,
+    questoesNoSimulado: 1,
   },
   {
     id: "conjuntos",
@@ -88,7 +88,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 6",
     descricao: "União de 2 e 3 conjuntos, complemento e preenchimento de regiões.",
     icone: "Circle",
-    questoesNoSimulado: 2,
+    questoesNoSimulado: 1,
   },
   {
     id: "dominos",
@@ -97,7 +97,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Seção 3.4",
     descricao: "Sequências disfarçadas de imagem: metades, faces opostas somando 7 e naipes.",
     icone: "Layers",
-    questoesNoSimulado: 2,
+    questoesNoSimulado: 1,
   },
   {
     id: "classicos",
@@ -106,7 +106,7 @@ export const TEMAS: Tema[] = [
     capitulo: "Capítulo 9",
     descricao: "Idade, calendário, pesagens, ordenação e correspondência (quem é quem).",
     icone: "Puzzle",
-    questoesNoSimulado: 2,
+    questoesNoSimulado: 1,
   },
 ];
 
@@ -139,6 +139,12 @@ export const NOME_NIVEL: Record<Dificuldade, string> = {
   dificil: "Difícil",
 };
 
-/** Total de questões e duração de cada modalidade. */
-export const CONFIG_SIMULADO = { questoes: 40, minutos: 90 };
+/**
+ * Total de questões e duração de cada modalidade.
+ *
+ * O simulado espelha o formato confirmado da prova real: 20 questões em 90
+ * minutos, com aprovação em 14 acertos (70%). A prática por tema é treino
+ * isolado e segue formato próprio, mais curto.
+ */
+export const CONFIG_SIMULADO = { questoes: 20, minutos: 90 };
 export const CONFIG_PRATICA = { questoes: 10, minutos: 30 };

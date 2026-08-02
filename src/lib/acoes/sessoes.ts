@@ -16,7 +16,7 @@ export interface RespostaEnviada {
 
 const NIVEIS_VALIDOS: Dificuldade[] = ["facil", "medio", "dificil"];
 
-/** Cria um simulado completo (40 questões / 90 minutos) e abre a sessão. */
+/** Cria um simulado completo (20 questões / 90 minutos) e abre a sessão. */
 export async function iniciarSimulado(formData: FormData) {
   const nivel = String(formData.get("nivel") ?? "") as Dificuldade;
   if (!NIVEIS_VALIDOS.includes(nivel)) {

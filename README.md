@@ -1,7 +1,8 @@
 # Rascunho — treino de raciocínio lógico
 
 App de preparação para testes de raciocínio lógico de processo seletivo.
-Simulados cronometrados de 40 questões, prática por tema de 10 questões,
+Simulados cronometrados de 20 questões em 90 minutos (formato da prova real,
+aprovação em 14 acertos / 70%), prática por tema de 10 questões,
 dashboard de desempenho com dados reais e ranking global. As questões são
 **geradas proceduralmente** a partir das fórmulas de cada tema — não existe
 banco fixo, e a mesma questão praticamente nunca se repete.
@@ -152,9 +153,9 @@ A dificuldade não é cosmética: muda faixas numéricas, quantidade de regras
 combinadas (matriz fácil usa 1 regra, difícil usa 3), o tipo de pergunta (próximo
 termo × n-ésimo termo × posição) e o tempo esperado de resolução.
 
-Distribuição do simulado de 40 questões, proporcional à frequência típica desse
-estilo de prova: sequências 8, argumentos 6, relógios 5, matrizes 5, proposições 4,
-combinatória 3, probabilidade 3, conjuntos 2, dominós 2, clássicos 2.
+Distribuição do simulado de 20 questões, proporcional à frequência típica desse
+estilo de prova: sequências 4, argumentos 3, relógios 3, matrizes 3, proposições 2,
+combinatória 1, probabilidade 1, conjuntos 1, dominós 1, clássicos 1.
 
 ---
 
